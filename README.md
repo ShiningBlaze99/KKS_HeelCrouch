@@ -11,7 +11,7 @@ Stiletto lifts the whole body by the heel height, so in H scenes the girl's hips
 - **Feet on the ground** (standing, squatting, cowgirl): the shoes stay on the floor, the heel pose is kept, and the knees bend slightly so the hips stay at their original height.
 - **Feet off the ground** (lying, sitting, kneeling, legs lifted, being carried): nothing is lifted, and the foot pose returns to the game's original pose (optional).
 - Each foot is checked separately every frame. If only one foot is on the ground, only that foot is adjusted. Switching between states is smoothed.
-- Keeps ksPlug's horizontal position offset (same as KKS_StilettoKsPlugFix, which is no longer needed).
+- Keeps ksPlug's horizontal position offset on the body.
 
 ## Requirements
 
@@ -25,8 +25,6 @@ Stiletto lifts the whole body by the heel height, so in H scenes the girl's hips
 2. Download `KKS_HeelCrouch_vX.Y.Z.zip` from the [Releases](../../releases) page.
 3. Extract it into your game folder. You should end up with `<game folder>\BepInEx\plugins\KKS_HeelCrouch\KKS_HeelCrouch.dll`.
 4. Start the game. A config file is created at `BepInEx\config\kks.heelcrouch.cfg`.
-
-**Upgrading from KKS_StilettoPlus (0.4.x):** delete `BepInEx\plugins\KKS_StilettoPlus\`. If both are installed, KKS_HeelCrouch disables itself and writes an error to the log, so the feet don't get lifted twice.
 
 ## Configuration
 

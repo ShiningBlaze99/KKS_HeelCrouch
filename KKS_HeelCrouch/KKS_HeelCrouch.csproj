@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    KKS_HeelCrouch（原名 KKS_StilettoPlus）：高跟鞋自動蹲低。腰維持沒穿高跟的高度，腳著地時用 FBBIK 讓膝蓋吸收鞋跟高度。
-    內含 KKS_StilettoKsPlugFix 的功能（保留 ksPlug 水平位移）。不直接參照 Stiletto（用反射）。
+    KKS_HeelCrouch：高跟鞋自動蹲低。腰維持沒穿高跟的高度，腳著地時用 FBBIK 讓膝蓋吸收鞋跟高度。
+    保留 ksPlug 的水平位移。不直接參照 Stiletto（用反射）。
     FinalIK（RootMotion.FinalIK）在 Assembly-CSharp-firstpass。
     參照的 ..\..\ 是遊戲資料夾（BepInEx、KoikatsuSunshine_Data 所在的地方）。
   -->

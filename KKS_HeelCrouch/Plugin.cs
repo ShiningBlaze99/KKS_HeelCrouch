@@ -1,7 +1,7 @@
-// KKS_HeelCrouch（0.4.x 以前叫 KKS_StilettoPlus，名字容易和 Stiletto 本體混淆，0.5.0 改名）
+// KKS_HeelCrouch：高跟鞋自動蹲低（Stiletto 的擴充）
 // Stiletto 會依鞋跟高度把整個身體（objAnim）往上抬，站姿插入時男女腰高對不上。
 // 這個插件掛在 Stiletto.HeelInfoAnimation.Update 之後：
-//   - 一律取消抬高（objAnim.y = 0），保留 ksPlug 的水平位移（併入 KKS_StilettoKsPlugFix）。
+//   - 一律取消抬高（objAnim.y = 0），保留 ksPlug 的水平位移。
 //   - 腰回原高度後鞋底會陷進地板一個鞋跟高度 → 腳著地時用兩骨 IK（直接轉大腿、膝蓋）把那隻腳往上抬一個鞋跟高度，
 //     腰不動 → 膝蓋微彎（看起來是上半身蹲到沒穿高跟的位置）；不著地的腳不動（= 沒開高跟時的位置）。
 //   - 不著地的腳也把 Stiletto 的腳踝／腳趾／小腿旋轉退回（遊戲原本的腳型），跪姿等腳平放時才不會腳趾怪彎（可關）。腳踝/腳趾的高跟角度照 Stiletto 保留。
