@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    KKS_HeelCrouch（原名 KKS_StilettoPlus）：高跟鞋自動蹲低。腰維持沒穿高跟的高度，腳著地時用 FBBIK 讓膝蓋吸收鞋跟高度。
+    內含 KKS_StilettoKsPlugFix 的功能（保留 ksPlug 水平位移）。不直接參照 Stiletto（用反射）。
+    FinalIK（RootMotion.FinalIK）在 Assembly-CSharp-firstpass。
+    參照的 ..\..\ 是遊戲資料夾（BepInEx、KoikatsuSunshine_Data 所在的地方）。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net471</TargetFramework>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <AssemblyName>KKS_HeelCrouch</AssemblyName>
+    <Product>KKS_HeelCrouch</Product>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\Plugin.cs')), 'const string Version = "([0-9.]+)"').Groups[1].Value)</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
+    <EnableDefaultItems>False</EnableDefaultItems>
+    <Optimize>true</Optimize>
+    <DebugType>None</DebugType>
+    <LangVersion>7.3</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <GameDir Condition="'$(GameDir)' == ''">..\..\</GameDir>
+    <GameManagedPath>$(GameDir)KoikatsuSunshine_Data\Managed</GameManagedPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Plugin.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 沒有 .NET Framework 4.7.1 開發者套件的電腦也能編譯（第一次會從 nuget.org 下載） -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(GameDir)BepInEx\core\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)BepInEx\core\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManagedPath)\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(GameManagedPath)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManagedPath)\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="$(GameManagedPath)\UnityEngine.*Module.dll">
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

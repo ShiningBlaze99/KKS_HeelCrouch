@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+*.dll
+*.pdb
+build_log.txt
+refs.rsp
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Never commit game files
+Assembly-CSharp*.dll
+UnityEngine*.dll
+*_Data/
